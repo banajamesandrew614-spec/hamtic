@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hamtic Go | Travel Guide</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fbf8f0;
+            color: #19342e;
+        }
+
+        /* HEADER */
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #245b49;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #19342e;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d29c42;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            padding: 11px 20px;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            background: #245b49;
+            color: white;
+        }
+
+        .logout-btn {
+            background: #d29c42;
+            color: white;
+            display: none;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 550px;
+            margin: 25px auto;
+            width: 90%;
+            border-radius: 25px;
+            background:
+                linear-gradient(90deg, #102c24df, #102c2460),
+                url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Church_of_Hamtic%2C_Antique.jpg/960px-Church_of_Hamtic%2C_Antique.jpg.webp");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .explore-btn {
+            background: #e8b95d;
+            color: #19342e;
+            margin-top: 25px;
+            padding: 14px 25px;
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 65px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #245b49;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6e7d75;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #00000012;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            color: #245b49;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #6e7d75;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: #245b49;
+            font-weight: bold;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            background: #245b49;
+            color: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* FOOD SECTION */
+        .food-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #00000010;
+        }
+
+        .food-card h3 {
+            color: #245b49;
+            margin-bottom: 10px;
+        }
+
+        .food-card p {
+            color: #6e7d75;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #142e27;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            line-height: 1.8;
+        }
+
+        /* LOGIN MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            inset: 0;
+            background: #000000a8;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .modal-content h2 {
+            color: #245b49;
+            margin-bottom: 15px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        .submit-btn {
+            background: #245b49;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .close-btn {
+            float: right;
+            background: #eee;
+        }
+
+        #welcomeUser {
+            color: #245b49;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media(max-width: 800px) {
+            header {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero {
+                padding: 30px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 480px;
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">🌿 Hamtic Go</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#landmarks">Landmarks</a>
+        <a href="#beaches">Beaches</a>
+        <a href="#food">Food</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <span id="welcomeUser"></span>
+
+    <button class="login-btn" id="loginButton"
+        onclick="openLogin()">Log In</button>
+
+    <button class="logout-btn" id="logoutButton"
+        onclick="logout()">Log Out</button>
+
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h4>WELCOME TO HAMTIC, ANTIQUE</h4>
+
+        <h1>Discover Hamtic, Antique</h1>
+
+        <p>
+            Explore the beauty, history, beaches, and delicious
+            local foods of Hamtic, Antique.
+            Your simple guide to discovering our beautiful town!
+        </p>
+
+        <a href="#landmarks">
+            <button class="explore-btn">Explore Now →</button>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- LANDMARKS -->
+<section id="landmarks">
+
+    <div class="section-title">
+        <h2>Historical Landmarks</h2>
+        <p>Discover the history and heritage of Hamtic.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Church_of_Hamtic%2C_Antique.jpg/960px-Church_of_Hamtic%2C_Antique.jpg.webp"
+            alt="Sta. Monica Parish Church">
+
+            <div class="card-content">
+                <h3>Sta. Monica Parish Church</h3>
+
+                <p>
+                    One of the recognizable religious landmarks
+                    in Hamtic, Antique. Visit and appreciate
+                    its history and architecture.
+                </p>
+
+                <a target="_blank"
+                href="https://www.google.com/maps/search/?api=1&query=Sta+Monica+Parish+Church+Hamtic">
+                    View Location →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Leandro_Locsin_Fullon_historical_marker_-_NHCP.jpg/960px-Leandro_Locsin_Fullon_historical_marker_-_NHCP.jpg.webp"
+            alt="General Leandro Fullon historical marker">
+
+            <div class="card-content">
+                <h3>Gen. Leandro Fullon Shrine</h3>
+
+                <p>
+                    A historical site honoring General
+                    Leandro Fullon, an important Filipino
+                    revolutionary leader from Hamtic.
+                </p>
+
+                <a target="_blank"
+                href="https://www.google.com/maps/search/?api=1&query=General+Leandro+Fullon+Shrine+Hamtic">
+                    View Location →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Malandog_River%2C_Hamtic-San_Jose%2C_Antique%2C_Sep_2026_%281%29.jpg/960px-Malandog_River%2C_Hamtic-San_Jose%2C_Antique%2C_Sep_2026_%281%29.jpg"
+            alt="Malandog River">
+
+            <div class="card-content">
+                <h3>Malandog River</h3>
+
+                <p>
+                    A place connected with the historical
+                    story of the First Malay Settlement
+                    in the Philippines.
+                </p>
+
+                <a target="_blank"
+                href="https://www.google.com/maps/search/?api=1&query=Malandog+River+Hamtic">
+                    View Location →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2>About Hamtic</h2>
+
+    <p>
+        Hamtic is a municipality in the province of Antique,
+        Philippines. It is recognized for its historical
+        significance as the First Malayan Settlement.
+        The town offers visitors a glimpse of local history,
+        beautiful natural surroundings, and Filipino culture.
+    </p>
+
+</section>
+
+<!-- BEACHES -->
+<section id="beaches">
+
+    <div class="section-title">
+        <h2>Beautiful Beaches</h2>
+        <p>Relax and enjoy the coastal beauty of Hamtic.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="https://ph.vacations/api/images/properties/74fef939fa824e777afe30c612eab559_1654578655.jpg"
+            alt="ORR Beach Resort">
+
+            <div class="card-content">
+
+                <h3>ORR Beach Resort</h3>
+
+                <p>
+                    A resort in Barangay Banawon,
+                    Hamtic, where visitors can enjoy
+                    a relaxing getaway.
+                </p>
+
+                <a target="_blank"
+                href="https://www.google.com/maps/search/?api=1&query=ORR+Beach+Resort+Hamtic">
+                    View Location →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Hamtic_River%2C_Antique%2C_Sep_2026.jpg/960px-Hamtic_River%2C_Antique%2C_Sep_2026.jpg"
+            alt="Hamtic River">
+
+            <div class="card-content">
+
+                <h3>Hamtic River</h3>
+
+                <p>
+                    Enjoy the natural scenery and
+                    peaceful surroundings of Hamtic.
+                </p>
+
+                <a target="_blank"
+                href="https://www.google.com/maps/search/?api=1&query=Hamtic+River+Antique">
+                    View Location →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Church_of_Hamtic%2C_Antique.jpg/960px-Church_of_Hamtic%2C_Antique.jpg.webp"
+            alt="Hamtic town scenery">
+
+            <div class="card-content">
+
+                <h3>Explore Coastal Hamtic</h3>
+
+                <p>
+                    Discover the coastal communities
+                    and ask locals about public beach
+                    access and visitor guidelines.
+                </p>
+
+                <a target="_blank"
+                href="https://www.google.com/maps/search/?api=1&query=Coastal+Hamtic+Antique">
+                    Explore More →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOD -->
+<section id="food">
+
+    <div class="section-title">
+        <h2>Local Food & Cafés</h2>
+        <p>Experience the local flavors of Hamtic.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="food-card">
+            <h3>🐟 Popeye Resto</h3>
+            <p>
+                A local seafood restaurant in Hamtic.
+                Check current operating hours before visiting.
+            </p>
+        </div>
+
+        <div class="food-card">
+            <h3>☕ Szkornik & Neil Farm Café</h3>
+            <p>
+                A relaxing farm café in Barangay Igbical.
+            </p>
+        </div>
+
+        <div class="food-card">
+            <h3>🍽️ Pangape Coffee Shop + Eats</h3>
+            <p>
+                A casual coffee and food stop in
+                Barangay Caridad.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>🌿 Hamtic Go</h3>
+
+    <p>
+        Discover the beauty of Hamtic, Antique.
+    </p>
+
+    <p>Made by a CS Student - 2026.</p>
+
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn"
+        onclick="closeLogin()">✖</button>
+
+        <h2>Welcome to Hamtic Go!</h2>
+
+        <p>Please enter your information to log in.</p>
+
+        <form onsubmit="login(event)">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your name"
+                required
+                maxlength="40">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required>
+
+            <button class="submit-btn" type="submit">
+                Log In
+            </button>
+
+        </form>
+
+        <p style="font-size:12px; margin-top:15px;">
+            Demo login only. No password or real account
+            verification is used.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // OPEN LOGIN MODAL
+    function openLogin() {
+        document.getElementById("loginModal")
+        .style.display = "flex";
+    }
+
+    // CLOSE LOGIN MODAL
+    function closeLogin() {
+        document.getElementById("loginModal")
+        .style.display = "none";
+    }
+
+    // LOGIN FUNCTION
+    function login(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("username").value.trim();
+
+        let email = document.getElementById("email").value.trim();
+
+        if (name === "" || email === "") {
+            alert("Please complete all fields.");
+            return;
+        }
+
+        localStorage.setItem("hamticUser", name);
+
+        closeLogin();
+
+        document.querySelector("form").reset();
+
+        updateLoginStatus();
+
+        alert("Welcome to Hamtic Go, " + name + "!");
+    }
+
+    // LOGOUT FUNCTION
+    function logout() {
+
+        localStorage.removeItem("hamticUser");
+
+        updateLoginStatus();
+
+        alert("You have successfully logged out!");
+
+    }
+
+    // UPDATE LOGIN AND LOGOUT BUTTONS
+    function updateLoginStatus() {
+
+        let user = localStorage.getItem("hamticUser");
+
+        let loginButton = document.getElementById("loginButton");
+
+        let logoutButton = document.getElementById("logoutButton");
+
+        let welcomeUser = document.getElementById("welcomeUser");
+
+        if (user) {
+
+            loginButton.style.display = "none";
+
+            logoutButton.style.display = "inline-block";
+
+            welcomeUser.textContent = "Hello, " + user + "!";
+
+        } else {
+
+            loginButton.style.display = "inline-block";
+
+            logoutButton.style.display = "none";
+
+            welcomeUser.textContent = "";
+
+        }
+
+    }
+
+    // KEEP USER LOGIN STATUS AFTER REFRESH
+    window.onload = function() {
+        updateLoginStatus();
+    };
+
+    // CLOSE MODAL WHEN CLICKING OUTSIDE
+    window.onclick = function(event) {
+
+        let modal = document.getElementById("loginModal");
+
+        if (event.target === modal) {
+            closeLogin();
+        }
+
+    };
+
+</script>
+
+</body>
+</html>
